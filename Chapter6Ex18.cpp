@@ -37,6 +37,8 @@ double rooms;
 double roomsize;
 double tpaint;
 double tlabor;
+double ltotal;
+double ptotal;
 
 double paintneed();
 double laborneed();
@@ -82,13 +84,13 @@ int main()
          //paint
          tpaint = paintneed();
          printf("Gallons of paint needed: %.2lf\n", tpaint);
-         double ptotal = (tpaint * paintcost);
+         ptotal = totalpaint();
          printf("Cost of paint: $%.2lf\n", ptotal);
 
          //labor
          tlabor = laborneed();
          printf("Hours of labor required: %.1lf\n", tlabor);
-         double ltotal = (tlabor * 25.00);
+         ltotal = totallabor();
          printf("Cost of labor: $%.2lf\n", ltotal);
 
          //final cost
@@ -109,11 +111,13 @@ double laborneed()
 }
 double totalpaint()
 {
-    return 0;
+    ptotal = (tpaint * paintcost);
+    return ptotal;
 }
 double totallabor()
 {
-    return 0;
+    ltotal = (tlabor * 25.00);
+    return ltotal;
 }
 bool inputvalidationP(double paintcost)
 {
